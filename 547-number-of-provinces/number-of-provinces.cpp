@@ -1,30 +1,42 @@
 class Solution {
 public:
+    vector<int>parent;
+    vector<int>rank;
     int findCircleNum(vector<vector<int>>& isConnected) {
         int n = isConnected.size();
-        vector<vector<int>>adj(n);
+        parent.resize(n);
+        rank.resize(n, 0);
+        for(int i = 0; i < n; i++) parent[i] = i;
+
         for(int i = 0; i < n; i++){
             for(int j = 0; j < n; j++){
-                if(isConnected[i][j] == 1) adj[i].push_back(j);
+                if(isConnected[i][j] == 1) Union(i, j);
             }
         }
 
-        vector<int>visited(n, false);
-        int prov = 0;
-        for(int i = 0; i < n; i++){
-            if(!visited[i]){
-                prov++;
-                dfs(i, visited, adj);
-            }
-        }
-        return prov;
+        int ans = 0;
+        for(int i = 0; i < n; i++) if(parent[i] == i) ans++;
+
+        return ans;
     }
-    void dfs(int node, vector<int>& visited, vector<vector<int>>& adj){
-        visited[node] = true;
-        for(auto i : adj[node]){
-            if(!visited[i]){
-                dfs(i, visited, adj);
-            }
+    int find(int x){
+        if(x == parent[x]) return x;
+
+        return parent[x] = find(parent[x]);
+    }
+    void Union(int x, int y){
+        int parent_x = find(x);
+        int parent_y = find(y);
+
+        if(parent_x == parent_y) return ;
+
+        if(rank[parent_x] > rank[parent_y]){
+            parent[parent_y] = parent_x;
+        }else if(rank[parent_x] < rank[parent_y]){
+            parent[parent_x] = parent_y;
+        }else{
+            parent[parent_x] = parent_y;
+            rank[parent_y]++;
         }
     }
 };
