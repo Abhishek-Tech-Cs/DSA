@@ -2,16 +2,20 @@ class Solution {
 public:
     string resultingString(string s) {
         stack<char>st;
-        for(int i=0;i<s.size();i++){
-            if(!st.empty() && ( abs(st.top()-s[i])==1 || (st.top()=='z' && s[i]=='a') || (st.top()=='a' && s[i]=='z') )) st.pop();
-            else st.push(s[i]);
+        for(auto ch : s){
+            if(st.empty()) st.push(ch);
+            else{
+                char t = st.top();
+                if(abs(t - ch) == 1 || abs(t - ch) == 25) st.pop();
+                else st.push(ch);
+            }
         }
-        string temp;
+        string ans;
         while(!st.empty()){
-            temp.push_back(st.top());
+            ans.push_back(st.top());
             st.pop();
         }
-        reverse(temp.begin(),temp.end());
-        return temp;
+        reverse(begin(ans), end(ans));
+        return ans;
     }
 };
