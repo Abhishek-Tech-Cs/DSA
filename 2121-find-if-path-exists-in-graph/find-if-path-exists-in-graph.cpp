@@ -1,20 +1,31 @@
 class Solution {
 public:
+    vector<int>parent;
+    vector<int>rank;
     bool validPath(int n, vector<vector<int>>& edges, int source, int destination) {
-        vector<vector<int>>adj(n);
+        for(int i = 0; i < n; i++) parent.push_back(i);
+        rank.resize(n, 0);
         for(int i = 0; i < edges.size(); i++){
-            adj[edges[i][0]].push_back(edges[i][1]);
-            adj[edges[i][1]].push_back(edges[i][0]);
+            unite(edges[i][0], edges[i][1]);
         }
+        return find(parent[source]) == find(parent[destination]);
+    }
+    int find(int x){
+        if(x == parent[x]) return x;
 
-        vector<int>vis(n, false);
-        dfs(source, adj, vis);
-        return vis[source] && vis[destination];
+        return parent[x] = find(parent[x]);
     }
-    void dfs(int node, vector<vector<int>>& adj, vector<int>& vis){
-        vis[node] = true;
-        for(auto i : adj[node]){
-            if(!vis[i]) dfs(i, adj, vis);
+    void unite(int x, int y){
+        x = find(x);
+        y = find(y);
+
+        if(x == y) return;
+
+        if(rank[x] > rank[y]) parent[y] = x;
+        else if(rank[x] < rank[y]) parent[x] = y;
+        else{
+            parent[x] = y;
+            rank[y]++;
         }
-    }
+    }     
 };
