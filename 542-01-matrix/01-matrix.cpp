@@ -9,6 +9,7 @@ public:
             for(int j = 0; j < m; j++){
                 if(mat[i][j] == 0){
                     q.push({i, j, 0});
+                    ans[i][j] = 0;
                 }
             }
         }
@@ -23,9 +24,6 @@ public:
             if(col > 0 && mat[row][col - 1]) q.push({row, col - 1, dis + 1});
             if(row + 1 < n && mat[row + 1][col]) q.push({row + 1, col, dis + 1});
             if(col + 1 < m && mat[row][col + 1]) q.push({row, col + 1, dis + 1});
-        }
-        for(int i = 0; i < n; i++){
-            for(int j = 0; j < m; j++) if(ans[i][j] == INT_MAX) ans[i][j] = 0;
         }
         return ans;
     }
