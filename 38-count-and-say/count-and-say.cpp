@@ -1,26 +1,25 @@
 class Solution {
 public:
     string countAndSay(int n) {
-        return solve(n);
-    }
-    string solve(int n){
-        if(n == 1) return "1";
-
-        string s = solve(n - 1);
-        string temp;
-        int count = 0;
-        for(int i = 0; i < s.size(); i++){
-            if(i > 0 && s[i] != s[i - 1]){
-                temp.push_back(count + '0');
-                temp.push_back(s[i - 1]);
-                count = 0;
+        string ans = "1";
+        for(int i = 0; i < n - 1; i++){
+            string temp;
+            int count = 0;
+            for(int j = 0; j < ans.size(); j++){
+                if(j > 0 && ans[j] != ans[j - 1]){
+                    temp.push_back(count + '0');
+                    temp.push_back(ans[j - 1]);
+                    count = 0;
+                }
+                count++;
             }
-            count++;
+            if(count != 0){
+                temp.push_back(count + '0');
+                temp.push_back(ans[ans.size() - 1]);
+            }
+            ans = temp;
         }
-        if(count != 0){
-            temp.push_back(count + '0');
-            temp.push_back(s[s.size() - 1]);
-        }
-        return temp;
+        
+        return ans;
     }
 };
