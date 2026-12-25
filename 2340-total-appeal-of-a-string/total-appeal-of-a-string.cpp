@@ -1,15 +1,12 @@
 class Solution {
 public:
-    using ll = long long;
     long long appealSum(string s) {
-        ll ans = 0;
-        ll contribution = 0;
+        int n = s.size();
+        long long ans = 0;
         vector<int>last(26, -1);
-        for(int i = 0; i < s.size(); i++){
-            int idx = s[i] - 'a';
-            contribution += i - last[idx];
-            ans += contribution;
-            last[idx] = i;
+        for(int i = 0; i < n; i++){
+            ans += 1LL * (i - last[s[i] - 'a']) * (n - i);
+            last[s[i] - 'a'] = i; 
         }
         return ans;
     }
