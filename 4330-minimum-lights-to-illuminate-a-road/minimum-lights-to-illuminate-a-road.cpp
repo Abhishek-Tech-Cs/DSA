@@ -7,7 +7,7 @@ public:
             if(lights[i] == 0) continue;
             int left = max(0, i - lights[i]);
             int right = min(n - 1, i + lights[i]);
-            m[left] = right;
+            m[left] = max(m[left], right);
         }
 
         int ans = 0;
